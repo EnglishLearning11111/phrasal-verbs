@@ -1,0 +1,891 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Phrasal Verbs — 10 min/jour</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Phrasal Verbs">
+<meta name="theme-color" content="#c4552d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Spline+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3e9da;
+    --paper2:#ece0cc;
+    --ink:#2a211a;
+    --ink-soft:#6b5d4f;
+    --terra:#c4552d;
+    --terra-deep:#9c3c1c;
+    --teal:#2f6b63;
+    --gold:#caa24a;
+    --card:#fbf6ec;
+    --line:rgba(42,33,26,.14);
+    --good:#2f6b63;
+    --again:#c4552d;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:'Spline Sans',sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 80% at 50% -10%, #f7efe2 0%, var(--paper) 45%, var(--paper2) 100%);
+    min-height:100%;
+    overflow-x:hidden;
+  }
+  /* subtle paper grain */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+  .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:18px 18px 40px;min-height:100vh;display:flex;flex-direction:column}
+
+  /* ---------- header ---------- */
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .brand{line-height:.95}
+  .brand .kick{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra-deep);font-weight:700}
+  .brand h1{font-family:'Fraunces',serif;font-weight:900;font-size:30px;margin:4px 0 0;letter-spacing:-.01em}
+  .brand h1 em{font-style:italic;color:var(--terra)}
+  .streak{
+    display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
+    padding:8px 12px;border-radius:999px;box-shadow:0 2px 0 rgba(42,33,26,.06);white-space:nowrap;
+  }
+  .streak .flame{font-size:18px;filter:saturate(1.2)}
+  .streak b{font-family:'Fraunces',serif;font-size:18px}
+  .streak small{font-size:10px;color:var(--ink-soft);display:block;line-height:1;letter-spacing:.04em}
+
+  /* ---------- progress strip ---------- */
+  .meta{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink-soft);margin:2px 2px 10px;letter-spacing:.02em}
+  .bar{height:8px;border-radius:999px;background:rgba(42,33,26,.1);overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--terra),var(--gold));transition:width .35s cubic-bezier(.4,1.2,.4,1)}
+
+  /* ---------- card ---------- */
+  .stage{flex:1;display:flex;align-items:center;justify-content:center;perspective:1400px;min-height:360px}
+  .card{
+    position:relative;width:100%;max-width:440px;aspect-ratio:5/6;cursor:pointer;
+    transform-style:preserve-3d;transition:transform .55s cubic-bezier(.6,.05,.2,1);
+  }
+  .card.flipped{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    background:var(--card);border:1px solid var(--line);
+    box-shadow:0 18px 40px -22px rgba(42,33,26,.55), inset 0 1px 0 rgba(255,255,255,.6);
+    padding:26px;display:flex;flex-direction:column;
+  }
+  .face::after{content:"";position:absolute;inset:10px;border:1px solid var(--line);border-radius:16px;pointer-events:none}
+  .front{align-items:center;justify-content:center;text-align:center}
+  .tag{position:absolute;top:18px;left:20px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+  .box-pip{position:absolute;top:16px;right:20px;display:flex;gap:4px}
+  .box-pip span{width:7px;height:7px;border-radius:50%;background:rgba(42,33,26,.16)}
+  .box-pip span.on{background:var(--gold)}
+  .verb{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(34px,9vw,52px);line-height:1.02;letter-spacing:-.02em}
+  .verb.fr{font-weight:600;font-style:italic;font-size:clamp(24px,6.5vw,34px);line-height:1.16;letter-spacing:0}
+  .hint{margin-top:18px;font-size:13px;color:var(--ink-soft);letter-spacing:.03em}
+  .hint .kbd{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:var(--paper);font-size:11px}
+
+  .back{transform:rotateY(180deg);justify-content:center}
+  .back .verb-sm{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:22px;color:var(--terra-deep);margin-bottom:6px}
+  .sep{height:1px;background:var(--line);margin:14px 0}
+  .label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:5px}
+  .mean{font-family:'Fraunces',serif;font-size:clamp(22px,6vw,30px);font-weight:600;line-height:1.18}
+  .ex{font-size:15px;line-height:1.5;color:var(--ink)}
+  .ex b{color:var(--terra-deep);font-weight:600}
+
+  /* ---------- controls ---------- */
+  .controls{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .controls.hidden{visibility:hidden;pointer-events:none}
+  .btn{
+    border:none;border-radius:16px;padding:16px 10px;font-family:'Spline Sans',sans-serif;font-weight:700;font-size:16px;
+    cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .12s,filter .12s;
+    box-shadow:0 4px 0 rgba(42,33,26,.18);color:#fff;
+  }
+  .btn small{font-weight:500;font-size:11px;opacity:.85;letter-spacing:.03em}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(42,33,26,.18)}
+  .btn.again{background:linear-gradient(180deg,var(--terra),var(--terra-deep))}
+  .btn.good{background:linear-gradient(180deg,#3a8077,var(--teal))}
+
+  .tap-prompt{margin-top:18px;text-align:center;font-size:13px;color:var(--ink-soft)}
+
+  /* ---------- done / empty screen ---------- */
+  .done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:20px}
+  .done .big{font-family:'Fraunces',serif;font-size:64px;line-height:1}
+  .done h2{font-family:'Fraunces',serif;font-weight:900;font-size:30px;margin:8px 0 2px}
+  .done p{color:var(--ink-soft);max-width:320px;margin:0 0 6px;line-height:1.5}
+  .statgrid{display:flex;gap:10px;margin:14px 0 4px;flex-wrap:wrap;justify-content:center}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;min-width:96px}
+  .stat b{font-family:'Fraunces',serif;font-size:28px;display:block;line-height:1}
+  .stat small{font-size:11px;color:var(--ink-soft);letter-spacing:.04em}
+  .cta{margin-top:18px;background:linear-gradient(180deg,var(--terra),var(--terra-deep));color:#fff;border:none;border-radius:16px;
+    padding:15px 30px;font-family:'Spline Sans';font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 4px 0 rgba(42,33,26,.2)}
+  .cta:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(42,33,26,.2)}
+  .ghost{margin-top:12px;background:none;border:none;color:var(--ink-soft);font-family:'Spline Sans';font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(40px);background:var(--ink);color:var(--paper);
+    padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;transition:.3s;z-index:9;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .foot{text-align:center;font-size:11px;color:var(--ink-soft);margin-top:16px;letter-spacing:.03em}
+  .foot a{color:var(--terra-deep);cursor:pointer}
+
+  /* ---------- direction selector ---------- */
+  .seg{display:flex;background:rgba(42,33,26,.07);border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:14px}
+  .seg button{flex:1;border:none;background:none;font-family:'Spline Sans';font-weight:600;font-size:12.5px;color:var(--ink-soft);
+    padding:8px 4px;border-radius:999px;cursor:pointer;transition:.18s;letter-spacing:.02em;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.1}
+  .seg button small{font-size:9px;font-weight:500;opacity:.7;letter-spacing:.04em}
+  .seg button.active{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(42,33,26,.12)}
+  .seg button.active small{opacity:.85;color:var(--terra-deep)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="kick">10 minutes par jour</div>
+      <h1>Phrasal <em>Verbs</em></h1>
+    </div>
+    <div class="streak" id="streak">
+      <span class="flame">🔥</span>
+      <div><b id="streakNum">0</b><small>jour de suite</small></div>
+    </div>
+  </header>
+
+  <div class="seg" id="seg">
+    <button data-dir="en2fr" onclick="setDir('en2fr')">EN → FR<small>reconnaître</small></button>
+    <button data-dir="fr2en" onclick="setDir('fr2en')">FR → EN<small>produire</small></button>
+    <button data-dir="mix" onclick="setDir('mix')">Mixte<small>aléatoire</small></button>
+  </div>
+
+  <div class="meta">
+    <span id="sessLabel">Session du jour</span>
+    <span id="sessCount">0 / 0</span>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+
+  <div id="study">
+    <div class="stage">
+      <div class="card" id="card" onclick="flip()">
+        <div class="face front">
+          <span class="tag" id="tag">À traduire</span>
+          <div class="box-pip" id="pips"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="verb" id="verbFront">—</div>
+          <div class="hint">Touche la carte pour voir la réponse</div>
+        </div>
+        <div class="face back">
+          <div class="verb-sm" id="verbBack">—</div>
+          <div class="label" id="backLabel">Signification</div>
+          <div class="mean" id="meaning">—</div>
+          <div class="sep"></div>
+          <div class="label">Exemple</div>
+          <div class="ex" id="example">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls hidden" id="controls">
+      <button class="btn again" onclick="grade(false)">À revoir<small>je ne savais pas</small></button>
+      <button class="btn good" onclick="grade(true)">Je savais<small>connu ✓</small></button>
+    </div>
+    <div class="tap-prompt" id="tapPrompt">👆 Touche la carte pour la retourner</div>
+  </div>
+
+  <div class="done" id="done" style="display:none"></div>
+
+  <div class="foot">
+    <span id="globalProg">—</span> · <a onclick="confirmReset()">réinitialiser</a>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA — phrasal verbs les plus fréquents
+   {v: verbe, fr: sens en français, ex: phrase d'exemple (cible en **gras**)}
+   ============================================================ */
+const DATA = [
+  {v:"get up",fr:"se lever",ex:"I **get up** at six every morning."},
+  {v:"wake up",fr:"se réveiller",ex:"I **wake up** before my alarm rings."},
+  {v:"get on",fr:"monter (dans un bus/train)",ex:"We **got on** the wrong train."},
+  {v:"get off",fr:"descendre (d'un véhicule)",ex:"**Get off** at the next stop."},
+  {v:"get in",fr:"entrer / monter (voiture)",ex:"She **got in** the car and drove away."},
+  {v:"get out",fr:"sortir",ex:"**Get out** of the building now!"},
+  {v:"get along",fr:"bien s'entendre",ex:"Do you **get along** with your coworkers?"},
+  {v:"get over",fr:"se remettre de",ex:"It took her months to **get over** the breakup."},
+  {v:"get back",fr:"revenir / récupérer",ex:"I'll **get back** to you tomorrow."},
+  {v:"get away",fr:"s'échapper / partir",ex:"The thief **got away** with the money."},
+  {v:"get rid of",fr:"se débarrasser de",ex:"I need to **get rid of** these old clothes."},
+  {v:"get through",fr:"venir à bout de / joindre (au tél.)",ex:"I couldn't **get through** to her."},
+  {v:"get by",fr:"s'en sortir (financièrement)",ex:"They **get by** on a small income."},
+  {v:"give up",fr:"abandonner / renoncer",ex:"Don't **give up** so easily."},
+  {v:"give in",fr:"céder",ex:"He finally **gave in** to their demands."},
+  {v:"give back",fr:"rendre",ex:"Please **give back** my pen."},
+  {v:"give away",fr:"donner / révéler",ex:"She **gave away** all her books."},
+  {v:"give out",fr:"distribuer / tomber en panne",ex:"They **gave out** free samples."},
+  {v:"go on",fr:"continuer / se passer",ex:"What's **going on** here?"},
+  {v:"go out",fr:"sortir (se divertir)",ex:"Let's **go out** for dinner tonight."},
+  {v:"go off",fr:"sonner / exploser / se gâter",ex:"My alarm **went off** at 7."},
+  {v:"go back",fr:"retourner",ex:"I want to **go back** to Italy."},
+  {v:"go through",fr:"traverser / examiner",ex:"She **went through** a hard time."},
+  {v:"go over",fr:"revoir / vérifier",ex:"Let's **go over** the plan again."},
+  {v:"go ahead",fr:"y aller / continuer",ex:"**Go ahead**, I'm listening."},
+  {v:"go up",fr:"augmenter / monter",ex:"Prices keep **going up**."},
+  {v:"go down",fr:"baisser / descendre",ex:"The sun **goes down** at 8."},
+  {v:"go away",fr:"s'en aller / partir",ex:"**Go away**, I'm busy."},
+  {v:"go with",fr:"aller avec / choisir",ex:"I'll **go with** the blue one."},
+  {v:"come on",fr:"allez ! / s'allumer",ex:"**Come on**, we'll be late!"},
+  {v:"come back",fr:"revenir",ex:"Please **come back** soon."},
+  {v:"come in",fr:"entrer",ex:"**Come in** and sit down."},
+  {v:"come out",fr:"sortir / paraître",ex:"The movie **comes out** in May."},
+  {v:"come up",fr:"survenir / approcher",ex:"Something **came up** at work."},
+  {v:"come up with",fr:"trouver (une idée)",ex:"She **came up with** a brilliant plan."},
+  {v:"come across",fr:"tomber sur (par hasard)",ex:"I **came across** an old photo."},
+  {v:"come over",fr:"venir (chez qqn)",ex:"Why don't you **come over** tonight?"},
+  {v:"come along",fr:"venir avec / progresser",ex:"The project is **coming along** nicely."},
+  {v:"come down",fr:"descendre / baisser",ex:"Prices have **come down** a lot."},
+  {v:"take off",fr:"décoller / enlever",ex:"The plane **took off** on time."},
+  {v:"take on",fr:"assumer / embaucher",ex:"She **took on** more responsibility."},
+  {v:"take up",fr:"se mettre à / occuper (place)",ex:"I want to **take up** painting."},
+  {v:"take over",fr:"prendre le contrôle",ex:"A new manager **took over** the team."},
+  {v:"take out",fr:"sortir / retirer",ex:"He **took out** the trash."},
+  {v:"take back",fr:"reprendre / retirer (paroles)",ex:"I **take back** what I said."},
+  {v:"take in",fr:"absorber / comprendre / héberger",ex:"It's a lot to **take in**."},
+  {v:"take after",fr:"ressembler à (un parent)",ex:"She **takes after** her mother."},
+  {v:"take apart",fr:"démonter",ex:"He **took apart** the engine."},
+  {v:"put on",fr:"mettre (vêtement) / allumer",ex:"**Put on** your coat, it's cold."},
+  {v:"put off",fr:"reporter / décourager",ex:"They **put off** the meeting."},
+  {v:"put out",fr:"éteindre (feu)",ex:"Firefighters **put out** the fire."},
+  {v:"put up with",fr:"supporter / tolérer",ex:"I can't **put up with** this noise."},
+  {v:"put away",fr:"ranger",ex:"**Put away** your toys, please."},
+  {v:"put up",fr:"héberger / monter (tente)",ex:"They **put us up** for the night."},
+  {v:"put down",fr:"poser / rabaisser",ex:"**Put down** the knife."},
+  {v:"put back",fr:"remettre (à sa place)",ex:"**Put** it **back** where you found it."},
+  {v:"put together",fr:"assembler / monter",ex:"He **put together** the furniture."},
+  {v:"look for",fr:"chercher",ex:"I'm **looking for** my keys."},
+  {v:"look after",fr:"s'occuper de",ex:"She **looks after** her little brother."},
+  {v:"look up",fr:"chercher (dans un dico) / s'améliorer",ex:"**Look up** the word in the dictionary."},
+  {v:"look forward to",fr:"avoir hâte de",ex:"I **look forward to** seeing you."},
+  {v:"look out",fr:"faire attention",ex:"**Look out**! There's a car."},
+  {v:"look into",fr:"enquêter sur / examiner",ex:"The police will **look into** it."},
+  {v:"look up to",fr:"admirer",ex:"He **looks up to** his father."},
+  {v:"look down on",fr:"mépriser",ex:"Don't **look down on** others."},
+  {v:"look around",fr:"regarder autour / visiter",ex:"Feel free to **look around** the shop."},
+  {v:"turn on",fr:"allumer",ex:"**Turn on** the lights, please."},
+  {v:"turn off",fr:"éteindre",ex:"**Turn off** the TV before bed."},
+  {v:"turn up",fr:"arriver / monter (le son)",ex:"He **turned up** an hour late."},
+  {v:"turn down",fr:"refuser / baisser (le son)",ex:"She **turned down** the job offer."},
+  {v:"turn out",fr:"s'avérer / se révéler",ex:"It **turned out** to be true."},
+  {v:"turn into",fr:"se transformer en",ex:"The caterpillar **turned into** a butterfly."},
+  {v:"turn around",fr:"se retourner / redresser",ex:"**Turn around** and look at me."},
+  {v:"turn back",fr:"faire demi-tour",ex:"It was too late to **turn back**."},
+  {v:"break down",fr:"tomber en panne / craquer",ex:"My car **broke down** on the way."},
+  {v:"break up",fr:"se séparer / rompre",ex:"They **broke up** last month."},
+  {v:"break out",fr:"éclater (guerre, feu)",ex:"A fire **broke out** in the kitchen."},
+  {v:"break in",fr:"entrer par effraction",ex:"Someone **broke in** last night."},
+  {v:"break off",fr:"interrompre / rompre",ex:"They **broke off** the talks."},
+  {v:"bring up",fr:"élever (enfant) / aborder (sujet)",ex:"She **brought up** an interesting point."},
+  {v:"bring back",fr:"rapporter / faire revenir",ex:"This song **brings back** memories."},
+  {v:"bring about",fr:"provoquer / entraîner",ex:"The crisis **brought about** change."},
+  {v:"bring in",fr:"introduire / faire entrer",ex:"They **brought in** an expert."},
+  {v:"bring out",fr:"sortir / faire ressortir",ex:"The company **brought out** a new model."},
+  {v:"call off",fr:"annuler",ex:"They **called off** the wedding."},
+  {v:"call back",fr:"rappeler",ex:"I'll **call** you **back** later."},
+  {v:"call on",fr:"faire appel à / rendre visite",ex:"They **called on** experts for help."},
+  {v:"call up",fr:"appeler (téléphone)",ex:"He **called** me **up** yesterday."},
+  {v:"carry on",fr:"continuer",ex:"**Carry on** with your work."},
+  {v:"carry out",fr:"effectuer / réaliser",ex:"They **carried out** the experiment."},
+  {v:"check in",fr:"s'enregistrer (hôtel/aéroport)",ex:"We **checked in** at noon."},
+  {v:"check out",fr:"régler / vérifier / quitter (hôtel)",ex:"**Check out** this cool app!"},
+  {v:"check up on",fr:"vérifier / surveiller",ex:"She **checks up on** her elderly neighbor."},
+  {v:"cheer up",fr:"remonter le moral",ex:"**Cheer up**, things will get better."},
+  {v:"clean up",fr:"nettoyer / ranger",ex:"Please **clean up** the kitchen."},
+  {v:"clear up",fr:"clarifier / s'éclaircir (temps)",ex:"Let me **clear up** the confusion."},
+  {v:"count on",fr:"compter sur",ex:"You can **count on** me."},
+  {v:"cut down on",fr:"réduire",ex:"I should **cut down on** sugar."},
+  {v:"cut off",fr:"couper / interrompre",ex:"We got **cut off** during the call."},
+  {v:"cut out",fr:"découper / arrêter (de faire)",ex:"**Cut** it **out**, that's annoying."},
+  {v:"deal with",fr:"gérer / traiter",ex:"I'll **deal with** it tomorrow."},
+  {v:"do up",fr:"boutonner / rénover",ex:"**Do up** your jacket, it's cold."},
+  {v:"do without",fr:"se passer de",ex:"We can **do without** a car in the city."},
+  {v:"draw up",fr:"rédiger (un document)",ex:"They **drew up** a contract."},
+  {v:"dress up",fr:"se mettre sur son trente et un / se déguiser",ex:"They **dressed up** for the party."},
+  {v:"drop by",fr:"passer (rapidement)",ex:"**Drop by** whenever you like."},
+  {v:"drop off",fr:"déposer / s'assoupir",ex:"I'll **drop** you **off** at the station."},
+  {v:"drop out",fr:"abandonner (les études)",ex:"He **dropped out** of college."},
+  {v:"eat out",fr:"manger au restaurant",ex:"We **eat out** every Friday."},
+  {v:"end up",fr:"finir par / se retrouver",ex:"We **ended up** staying home."},
+  {v:"fall apart",fr:"s'effondrer / tomber en morceaux",ex:"My old phone is **falling apart**."},
+  {v:"fall behind",fr:"prendre du retard",ex:"Don't **fall behind** in your studies."},
+  {v:"fall out",fr:"se brouiller",ex:"They **fell out** over money."},
+  {v:"fall for",fr:"tomber amoureux / se faire avoir",ex:"He **fell for** the scam."},
+  {v:"figure out",fr:"comprendre / résoudre",ex:"I can't **figure out** this puzzle."},
+  {v:"fill in",fr:"remplir / remplacer qqn",ex:"Please **fill in** this form."},
+  {v:"fill out",fr:"remplir (un formulaire)",ex:"**Fill out** the application here."},
+  {v:"fill up",fr:"faire le plein / se remplir",ex:"We need to **fill up** the tank."},
+  {v:"find out",fr:"découvrir / apprendre",ex:"I need to **find out** the truth."},
+  {v:"focus on",fr:"se concentrer sur",ex:"Let's **focus on** the main goal."},
+  {v:"get along with",fr:"bien s'entendre avec",ex:"She **gets along with** everyone."},
+  {v:"give up on",fr:"abandonner (qqn/qqch)",ex:"Never **give up on** your dreams."},
+  {v:"grow up",fr:"grandir",ex:"I **grew up** in a small town."},
+  {v:"hand in",fr:"rendre / remettre",ex:"**Hand in** your homework by Friday."},
+  {v:"hand out",fr:"distribuer",ex:"The teacher **handed out** the tests."},
+  {v:"hang on",fr:"attendre / tenir bon",ex:"**Hang on** a second."},
+  {v:"hang out",fr:"traîner / passer du temps",ex:"We **hang out** at the café."},
+  {v:"hang up",fr:"raccrocher",ex:"She **hung up** without saying bye."},
+  {v:"hold on",fr:"attendre / s'accrocher",ex:"**Hold on**, I'm coming!"},
+  {v:"hold up",fr:"retarder / braquer",ex:"The accident **held up** traffic."},
+  {v:"hold back",fr:"retenir / hésiter",ex:"Don't **hold back** your feelings."},
+  {v:"keep on",fr:"continuer (à faire)",ex:"He **keeps on** talking."},
+  {v:"keep up",fr:"suivre le rythme / maintenir",ex:"It's hard to **keep up** with him."},
+  {v:"keep up with",fr:"se tenir au courant de / suivre",ex:"I **keep up with** the news."},
+  {v:"keep away from",fr:"rester à l'écart de",ex:"**Keep away from** the edge."},
+  {v:"knock out",fr:"assommer / mettre KO",ex:"The boxer **knocked** him **out**."},
+  {v:"lay off",fr:"licencier",ex:"The company **laid off** 200 workers."},
+  {v:"let down",fr:"décevoir",ex:"I won't **let** you **down**."},
+  {v:"let in",fr:"laisser entrer",ex:"She **let** the cat **in**."},
+  {v:"lie down",fr:"s'allonger",ex:"I need to **lie down** for a bit."},
+  {v:"line up",fr:"faire la queue / aligner",ex:"People **lined up** outside the store."},
+  {v:"live on",fr:"vivre de (revenu/nourriture)",ex:"They **live on** very little."},
+  {v:"log in",fr:"se connecter",ex:"**Log in** with your password."},
+  {v:"log out",fr:"se déconnecter",ex:"Don't forget to **log out**."},
+  {v:"make up",fr:"se réconcilier / inventer / maquiller",ex:"They **made up** after the fight."},
+  {v:"make up for",fr:"compenser / rattraper",ex:"I'll **make up for** lost time."},
+  {v:"make out",fr:"distinguer / comprendre",ex:"I can't **make out** his writing."},
+  {v:"mix up",fr:"confondre / mélanger",ex:"I always **mix up** their names."},
+  {v:"move in",fr:"emménager",ex:"They **moved in** next door."},
+  {v:"move out",fr:"déménager (quitter)",ex:"She **moved out** last week."},
+  {v:"move on",fr:"passer à autre chose / avancer",ex:"It's time to **move on**."},
+  {v:"narrow down",fr:"restreindre / affiner",ex:"We **narrowed down** the options."},
+  {v:"pass away",fr:"décéder",ex:"Her grandfather **passed away** peacefully."},
+  {v:"pass out",fr:"s'évanouir",ex:"He **passed out** from the heat."},
+  {v:"pay back",fr:"rembourser",ex:"I'll **pay** you **back** on Friday."},
+  {v:"pay off",fr:"rembourser (dette) / porter ses fruits",ex:"Hard work **pays off**."},
+  {v:"pick up",fr:"ramasser / aller chercher / apprendre",ex:"I'll **pick** you **up** at eight."},
+  {v:"pick out",fr:"choisir",ex:"Help me **pick out** a gift."},
+  {v:"point out",fr:"signaler / faire remarquer",ex:"She **pointed out** my mistake."},
+  {v:"pull over",fr:"se garer sur le côté",ex:"The police told him to **pull over**."},
+  {v:"pull off",fr:"réussir (qqch de difficile)",ex:"They **pulled off** an amazing win."},
+  {v:"put up",fr:"afficher / construire",ex:"They **put up** a new sign."},
+  {v:"rely on",fr:"compter sur / dépendre de",ex:"We **rely on** solar power."},
+  {v:"rule out",fr:"écarter / exclure",ex:"We can't **rule out** that option."},
+  {v:"run into",fr:"croiser / heurter",ex:"I **ran into** an old friend."},
+  {v:"run out of",fr:"être à court de",ex:"We **ran out of** milk."},
+  {v:"run away",fr:"s'enfuir",ex:"The dog **ran away** from home."},
+  {v:"set up",fr:"installer / mettre en place",ex:"Let me **set up** the meeting."},
+  {v:"set off",fr:"partir / déclencher",ex:"We **set off** at dawn."},
+  {v:"settle down",fr:"se poser / se calmer",ex:"They want to **settle down** and have kids."},
+  {v:"show off",fr:"se vanter / frimer",ex:"He likes to **show off** his new car."},
+  {v:"show up",fr:"se pointer / arriver",ex:"She didn't **show up** to the party."},
+  {v:"shut down",fr:"fermer / éteindre",ex:"They **shut down** the factory."},
+  {v:"shut up",fr:"se taire",ex:"Please **shut up** for a moment."},
+  {v:"sign up",fr:"s'inscrire",ex:"I **signed up** for a class."},
+  {v:"sign in",fr:"se connecter / s'enregistrer",ex:"Please **sign in** at the desk."},
+  {v:"sit down",fr:"s'asseoir",ex:"**Sit down** and relax."},
+  {v:"slow down",fr:"ralentir",ex:"**Slow down**, you're going too fast."},
+  {v:"sort out",fr:"régler / trier",ex:"I need to **sort out** this mess."},
+  {v:"speed up",fr:"accélérer",ex:"Can we **speed up** the process?"},
+  {v:"stand out",fr:"se démarquer / ressortir",ex:"Her work really **stands out**."},
+  {v:"stand up",fr:"se lever",ex:"Everyone **stood up** to applaud."},
+  {v:"stand up for",fr:"défendre",ex:"**Stand up for** what you believe in."},
+  {v:"stay up",fr:"veiller / rester éveillé",ex:"I **stayed up** late studying."},
+  {v:"stick to",fr:"s'en tenir à",ex:"**Stick to** the plan."},
+  {v:"stick with",fr:"rester fidèle à / persévérer",ex:"**Stick with** it, you'll improve."},
+  {v:"sum up",fr:"résumer",ex:"Let me **sum up** the main points."},
+  {v:"switch on",fr:"allumer",ex:"**Switch on** the computer."},
+  {v:"switch off",fr:"éteindre",ex:"**Switch off** the engine."},
+  {v:"take down",fr:"démonter / noter",ex:"She **took down** my number."},
+  {v:"talk into",fr:"convaincre de",ex:"They **talked** me **into** going."},
+  {v:"talk out of",fr:"dissuader de",ex:"I **talked** him **out of** quitting."},
+  {v:"tell off",fr:"réprimander",ex:"The teacher **told** him **off**."},
+  {v:"think over",fr:"réfléchir à",ex:"**Think** it **over** before deciding."},
+  {v:"throw away",fr:"jeter",ex:"Don't **throw away** that letter."},
+  {v:"throw up",fr:"vomir",ex:"He felt sick and **threw up**."},
+  {v:"try on",fr:"essayer (vêtement)",ex:"Can I **try on** these shoes?"},
+  {v:"try out",fr:"tester / essayer",ex:"Let's **try out** the new app."},
+  {v:"use up",fr:"épuiser / consommer",ex:"We **used up** all the paper."},
+  {v:"wait for",fr:"attendre",ex:"I'll **wait for** you outside."},
+  {v:"wake up",fr:"se réveiller",ex:"**Wake up**! It's late."},
+  {v:"warm up",fr:"s'échauffer / réchauffer",ex:"Always **warm up** before exercise."},
+  {v:"watch out",fr:"faire attention",ex:"**Watch out** for the wet floor."},
+  {v:"wear out",fr:"user / épuiser",ex:"These shoes have **worn out**."},
+  {v:"work out",fr:"s'entraîner / résoudre / fonctionner",ex:"Things will **work out** fine."},
+  {v:"wrap up",fr:"conclure / emballer",ex:"Let's **wrap up** the meeting."},
+  {v:"write down",fr:"noter / écrire",ex:"**Write down** your ideas."},
+  {v:"account for",fr:"expliquer / représenter",ex:"How do you **account for** the loss?"},
+  {v:"add up",fr:"avoir du sens / s'additionner",ex:"His story doesn't **add up**."},
+  {v:"back up",fr:"sauvegarder / soutenir / reculer",ex:"Always **back up** your files."},
+  {v:"blow up",fr:"exploser / gonfler",ex:"The balloon **blew up**."},
+  {v:"build up",fr:"accumuler / développer",ex:"Pressure began to **build up**."},
+  {v:"burn down",fr:"brûler entièrement",ex:"The old barn **burned down**."},
+  {v:"call for",fr:"exiger / réclamer",ex:"This **calls for** a celebration!"},
+  {v:"care for",fr:"s'occuper de / aimer",ex:"She **cares for** sick animals."},
+  {v:"catch up",fr:"rattraper / se mettre à jour",ex:"Let's **catch up** over coffee."},
+  {v:"catch up with",fr:"rattraper / retrouver",ex:"I need to **catch up with** my emails."},
+  {v:"close down",fr:"fermer définitivement",ex:"The shop **closed down** last year."},
+  {v:"cope with",fr:"faire face à",ex:"How do you **cope with** stress?"},
+  {v:"cross out",fr:"barrer / rayer",ex:"**Cross out** any mistakes."},
+  {v:"depend on",fr:"dépendre de / compter sur",ex:"It **depends on** the weather."},
+  {v:"die down",fr:"se calmer / diminuer",ex:"The wind finally **died down**."},
+  {v:"dig up",fr:"déterrer / déterrer (info)",ex:"They **dug up** old records."},
+  {v:"drag on",fr:"s'éterniser / traîner",ex:"The meeting **dragged on** for hours."},
+  {v:"freak out",fr:"paniquer / flipper",ex:"Don't **freak out**, it's fine."},
+  {v:"hand over",fr:"remettre / céder",ex:"**Hand over** the keys."},
+  {v:"head for",fr:"se diriger vers",ex:"We're **heading for** the beach."},
+  {v:"heat up",fr:"réchauffer / chauffer",ex:"**Heat up** the soup, please."},
+  {v:"hurry up",fr:"se dépêcher",ex:"**Hurry up**, we're late!"},
+  {v:"join in",fr:"participer / se joindre",ex:"Everyone is welcome to **join in**."},
+  {v:"jot down",fr:"griffonner / noter vite",ex:"Let me **jot down** your number."},
+  {v:"kick off",fr:"démarrer / commencer",ex:"The event **kicks off** at noon."},
+  {v:"knock down",fr:"renverser / démolir",ex:"A car **knocked** him **down**."},
+  {v:"lay out",fr:"disposer / présenter",ex:"She **laid out** the plan clearly."},
+  {v:"leave out",fr:"omettre / oublier",ex:"You **left out** an important detail."},
+  {v:"let go of",fr:"lâcher / laisser tomber",ex:"You need to **let go of** the past."},
+  {v:"look back",fr:"regarder en arrière",ex:"When I **look back**, I have no regrets."},
+  {v:"look through",fr:"parcourir / feuilleter",ex:"I **looked through** the documents."},
+  {v:"miss out",fr:"rater / manquer (une occasion)",ex:"Don't **miss out** on this deal."},
+  {v:"note down",fr:"noter",ex:"**Note down** the address."},
+  {v:"open up",fr:"s'ouvrir / se confier",ex:"It took time for him to **open up**."},
+  {v:"pass on",fr:"transmettre / refuser",ex:"Please **pass on** my thanks."},
+  {v:"pile up",fr:"s'accumuler / s'entasser",ex:"The dishes are **piling up**."},
+  {v:"plug in",fr:"brancher",ex:"**Plug in** the charger."},
+  {v:"print out",fr:"imprimer",ex:"Can you **print out** the report?"},
+  {v:"put off",fr:"reporter",ex:"Never **put off** until tomorrow."},
+  {v:"reach out",fr:"contacter / tendre la main",ex:"Feel free to **reach out** anytime."},
+  {v:"read out",fr:"lire à voix haute",ex:"She **read out** the results."},
+  {v:"ring up",fr:"appeler (téléphone)",ex:"I'll **ring** you **up** tonight."},
+  {v:"round up",fr:"arrondir (au sup.) / rassembler",ex:"Let's **round up** the numbers."},
+  {v:"sail through",fr:"réussir haut la main",ex:"She **sailed through** the exam."},
+  {v:"save up",fr:"économiser",ex:"They're **saving up** for a house."},
+  {v:"scroll down",fr:"faire défiler vers le bas",ex:"**Scroll down** to read more."},
+  {v:"sell out",fr:"être épuisé (stock)",ex:"The tickets **sold out** fast."},
+  {v:"send back",fr:"renvoyer",ex:"I **sent back** the faulty item."},
+  {v:"send off",fr:"expédier / envoyer",ex:"I **sent off** the application."},
+  {v:"set aside",fr:"mettre de côté",ex:"**Set aside** some money each month."},
+  {v:"set out",fr:"se mettre en route / exposer",ex:"They **set out** early in the morning."},
+  {v:"settle in",fr:"s'installer / s'habituer",ex:"It takes time to **settle in**."},
+  {v:"shake off",fr:"se débarrasser de",ex:"I can't **shake off** this cold."},
+  {v:"shop around",fr:"comparer les prix",ex:"**Shop around** before you buy."},
+  {v:"sign off",fr:"clore / approuver",ex:"The boss **signed off** on the budget."},
+  {v:"single out",fr:"distinguer / cibler",ex:"Don't **single out** one student."},
+  {v:"sink in",fr:"prendre conscience / s'enregistrer",ex:"The bad news slowly **sank in**."},
+  {v:"slip up",fr:"faire une bévue",ex:"He **slipped up** on the details."},
+  {v:"sneak out",fr:"sortir en douce",ex:"They **sneaked out** at night."},
+  {v:"spell out",fr:"expliquer en détail / épeler",ex:"Let me **spell** it **out** for you."},
+  {v:"split up",fr:"se séparer / diviser",ex:"The group **split up** into teams."},
+  {v:"stand by",fr:"soutenir / rester prêt",ex:"I'll **stand by** you no matter what."},
+  {v:"start over",fr:"recommencer (à zéro)",ex:"Let's **start over** from the beginning."},
+  {v:"step down",fr:"démissionner / se retirer",ex:"The CEO **stepped down**."},
+  {v:"step in",fr:"intervenir",ex:"A neighbor **stepped in** to help."},
+  {v:"stop by",fr:"passer (faire un saut)",ex:"**Stop by** anytime you want."},
+  {v:"take care of",fr:"s'occuper de / régler",ex:"I'll **take care of** the bill."},
+  {v:"tear up",fr:"déchirer",ex:"She **tore up** the letter."},
+  {v:"think up",fr:"imaginer / inventer",ex:"He **thought up** a clever excuse."},
+  {v:"tidy up",fr:"ranger",ex:"Please **tidy up** your room."},
+  {v:"track down",fr:"retrouver / localiser",ex:"They **tracked down** the suspect."},
+  {v:"try out for",fr:"passer une sélection",ex:"She **tried out for** the team."},
+  {v:"turn over",fr:"retourner / remettre",ex:"**Turn over** the page."},
+  {v:"wear off",fr:"se dissiper / s'estomper",ex:"The medicine **wears off** quickly."},
+  {v:"weigh up",fr:"peser (le pour et le contre)",ex:"**Weigh up** all the options first."},
+  {v:"work on",fr:"travailler sur",ex:"I'm **working on** a new project."},
+  {v:"zoom in",fr:"zoomer / agrandir",ex:"**Zoom in** to see the details."},
+  {v:"ask out",fr:"inviter (à sortir)",ex:"He finally **asked** her **out**."},
+  {v:"ask for",fr:"demander",ex:"Don't be afraid to **ask for** help."},
+  {v:"back down",fr:"reculer / céder",ex:"He refused to **back down**."},
+  {v:"bank on",fr:"compter sur",ex:"Don't **bank on** good weather."},
+  {v:"bear with",fr:"être patient avec",ex:"Please **bear with** me a moment."},
+  {v:"beef up",fr:"renforcer",ex:"They **beefed up** security."},
+  {v:"black out",fr:"s'évanouir / couper le courant",ex:"He **blacked out** for a few seconds."},
+  {v:"boil down to",fr:"se résumer à",ex:"It all **boils down to** money."},
+  {v:"book in",fr:"réserver / s'enregistrer",ex:"I **booked in** for the 7pm slot."},
+  {v:"branch out",fr:"se diversifier",ex:"The company **branched out** into tech."},
+  {v:"brush up on",fr:"réviser / rafraîchir",ex:"I need to **brush up on** my French."},
+  {v:"bump into",fr:"tomber sur / croiser",ex:"I **bumped into** her at the mall."},
+  {v:"butt in",fr:"interrompre / s'immiscer",ex:"Sorry to **butt in**, but…"},
+  {v:"carry away",fr:"emporter / s'emballer",ex:"Don't get **carried away**."},
+  {v:"chase up",fr:"relancer / faire le suivi",ex:"I'll **chase up** that invoice."},
+  {v:"chicken out",fr:"se dégonfler",ex:"He **chickened out** at the last minute."},
+  {v:"chip in",fr:"contribuer / participer (argent)",ex:"Everyone **chipped in** for the gift."},
+  {v:"clamp down on",fr:"sévir contre",ex:"Police **clamped down on** speeding."},
+  {v:"come down with",fr:"attraper (une maladie)",ex:"I think I'm **coming down with** a cold."},
+  {v:"come round",fr:"reprendre connaissance / changer d'avis",ex:"She'll **come round** to the idea."},
+  {v:"crack down on",fr:"réprimer / sévir",ex:"The city **cracked down on** parking."},
+  {v:"cut back on",fr:"réduire",ex:"We need to **cut back on** spending."},
+  {v:"doze off",fr:"s'assoupir",ex:"He **dozed off** during the film."},
+  {v:"draw on",fr:"puiser dans / s'appuyer sur",ex:"She **drew on** her experience."},
+  {v:"dwell on",fr:"ressasser / s'attarder sur",ex:"Don't **dwell on** the past."},
+  {v:"ease off",fr:"diminuer / se relâcher",ex:"The rain began to **ease off**."},
+  {v:"egg on",fr:"pousser / inciter",ex:"His friends **egged** him **on**."},
+  {v:"face up to",fr:"affronter / assumer",ex:"You must **face up to** reality."},
+  {v:"fall through",fr:"échouer / tomber à l'eau",ex:"The deal **fell through**."},
+  {v:"fend off",fr:"repousser / parer",ex:"She **fended off** the questions."},
+  {v:"fit in",fr:"s'intégrer / trouver le temps",ex:"It's hard to **fit in** at a new school."},
+  {v:"fork out",fr:"débourser / casquer",ex:"I had to **fork out** for repairs."},
+  {v:"gear up",fr:"se préparer",ex:"They're **gearing up** for the launch."},
+  {v:"get across",fr:"faire passer (un message)",ex:"It's hard to **get** the point **across**."},
+  {v:"get around",fr:"se déplacer / contourner",ex:"It's easy to **get around** by bike."},
+  {v:"get at",fr:"vouloir dire / s'en prendre à",ex:"What are you **getting at**?"},
+  {v:"give off",fr:"dégager / émettre",ex:"The flowers **give off** a sweet smell."},
+  {v:"go for",fr:"choisir / aller chercher",ex:"I'll **go for** the salad."},
+  {v:"go without",fr:"se passer de",ex:"They **went without** food for days."},
+  {v:"hold off",fr:"retarder / attendre",ex:"Let's **hold off** on a decision."},
+  {v:"iron out",fr:"aplanir / régler",ex:"We need to **iron out** the details."},
+  {v:"jump at",fr:"sauter sur (l'occasion)",ex:"She **jumped at** the chance."},
+  {v:"key in",fr:"saisir / taper (au clavier)",ex:"**Key in** your PIN."},
+  {v:"lash out",fr:"s'emporter / fustiger",ex:"He **lashed out** at the critics."},
+  {v:"latch onto",fr:"s'accrocher à / saisir",ex:"She **latched onto** the idea."},
+  {v:"lean on",fr:"s'appuyer sur / compter sur",ex:"You can **lean on** me."},
+  {v:"let on",fr:"laisser entendre / vendre la mèche",ex:"Don't **let on** that we know."},
+  {v:"level off",fr:"se stabiliser",ex:"Prices began to **level off**."},
+  {v:"live up to",fr:"être à la hauteur de",ex:"The film **lived up to** the hype."},
+  {v:"luck out",fr:"avoir de la chance",ex:"We really **lucked out** with the weather."},
+  {v:"map out",fr:"planifier en détail",ex:"Let's **map out** the route."},
+  {v:"mess up",fr:"rater / gâcher",ex:"I really **messed up** the interview."},
+  {v:"mull over",fr:"ruminer / réfléchir à",ex:"Let me **mull** it **over**."},
+  {v:"nod off",fr:"s'endormir",ex:"He **nodded off** on the train."},
+  {v:"opt for",fr:"opter pour",ex:"Many **opt for** the cheaper plan."},
+  {v:"opt out",fr:"se retirer / refuser",ex:"You can **opt out** anytime."},
+  {v:"own up",fr:"avouer / reconnaître",ex:"He **owned up** to the mistake."},
+  {v:"pan out",fr:"se concrétiser / réussir",ex:"Let's see how things **pan out**."},
+  {v:"phase out",fr:"supprimer progressivement",ex:"They'll **phase out** the old model."},
+  {v:"pin down",fr:"cerner / déterminer",ex:"It's hard to **pin down** the cause."},
+  {v:"play down",fr:"minimiser",ex:"They tried to **play down** the issue."},
+  {v:"plough through",fr:"venir à bout de (péniblement)",ex:"I **ploughed through** the report."},
+  {v:"pop up",fr:"surgir / apparaître",ex:"A message **popped up** on screen."},
+  {v:"pull through",fr:"s'en sortir / se rétablir",ex:"The patient will **pull through**."},
+  {v:"push for",fr:"faire pression pour",ex:"They're **pushing for** reform."},
+  {v:"put across",fr:"faire passer / communiquer",ex:"She **put** her ideas **across** well."},
+  {v:"put forward",fr:"proposer / avancer",ex:"He **put forward** a new plan."},
+  {v:"queue up",fr:"faire la queue",ex:"Fans **queued up** for hours."},
+  {v:"rack up",fr:"accumuler / cumuler",ex:"They **racked up** huge debts."},
+  {v:"ramp up",fr:"intensifier / augmenter",ex:"They **ramped up** production."},
+  {v:"rattle off",fr:"débiter / réciter vite",ex:"She **rattled off** the answers."},
+  {v:"resort to",fr:"recourir à",ex:"They had to **resort to** force."},
+  {v:"rope in",fr:"embarquer / enrôler",ex:"I got **roped into** helping."},
+  {v:"rub off on",fr:"déteindre sur",ex:"Her optimism **rubbed off on** me."},
+  {v:"rule over",fr:"régner sur",ex:"The king **ruled over** the land."},
+  {v:"scrape by",fr:"s'en sortir de justesse",ex:"We just **scrape by** each month."},
+  {v:"screw up",fr:"foirer / gâcher",ex:"Sorry, I really **screwed up**."},
+  {v:"shrug off",fr:"ignorer / ne pas se laisser atteindre",ex:"He **shrugged off** the criticism."},
+  {v:"size up",fr:"jauger / évaluer",ex:"She **sized up** the competition."},
+  {v:"sort through",fr:"trier / passer en revue",ex:"I need to **sort through** these files."},
+  {v:"spark off",fr:"déclencher / provoquer",ex:"The comment **sparked off** a debate."},
+  {v:"splash out",fr:"faire des folies / dépenser",ex:"They **splashed out** on a holiday."},
+  {v:"stack up",fr:"se comparer / s'accumuler",ex:"How does it **stack up** against rivals?"},
+  {v:"stamp out",fr:"éradiquer / éliminer",ex:"They aim to **stamp out** fraud."},
+  {v:"stem from",fr:"découler de / provenir de",ex:"The problem **stems from** poor planning."},
+  {v:"stir up",fr:"susciter / attiser",ex:"He likes to **stir up** trouble."},
+  {v:"stumble upon",fr:"tomber sur (par hasard)",ex:"I **stumbled upon** a great café."},
+  {v:"tag along",fr:"suivre / accompagner",ex:"Can I **tag along** with you?"},
+  {v:"take in",fr:"comprendre / accueillir",ex:"They **took in** a stray dog."},
+  {v:"tap into",fr:"exploiter / puiser dans",ex:"The brand **taps into** youth culture."},
+  {v:"tone down",fr:"adoucir / atténuer",ex:"He **toned down** his remarks."},
+  {v:"top up",fr:"recharger / compléter",ex:"I need to **top up** my phone."},
+  {v:"trip up",fr:"trébucher / faire une erreur",ex:"The tricky question **tripped** me **up**."},
+  {v:"usher in",fr:"inaugurer / annoncer",ex:"The vote **ushered in** a new era."},
+  {v:"veer off",fr:"dévier / s'écarter",ex:"The car **veered off** the road."},
+  {v:"ward off",fr:"écarter / repousser",ex:"Vitamin C may **ward off** colds."},
+  {v:"weed out",fr:"éliminer / écarter",ex:"We need to **weed out** weak candidates."},
+  {v:"whip up",fr:"préparer vite / susciter",ex:"She **whipped up** a quick meal."},
+  {v:"win over",fr:"convaincre / séduire",ex:"He **won over** the crowd."},
+  {v:"wind down",fr:"se détendre / ralentir",ex:"I like to **wind down** with a book."},
+  {v:"wind up",fr:"finir par / agacer",ex:"We **wound up** lost in the city."},
+  {v:"wipe out",fr:"anéantir / épuiser",ex:"The flu **wiped** me **out**."},
+  {v:"work up",fr:"se mettre dans un état / développer",ex:"Don't **work** yourself **up** over it."},
+  {v:"zero in on",fr:"se focaliser sur / cibler",ex:"Investigators **zeroed in on** a suspect."},
+  {v:"act up",fr:"faire des siennes / mal se comporter",ex:"My laptop is **acting up** again."},
+  {v:"bail out",fr:"renflouer / se désister",ex:"The government **bailed out** the bank."},
+  {v:"bottle up",fr:"refouler (ses émotions)",ex:"Don't **bottle up** your feelings."},
+  {v:"breeze through",fr:"réussir sans effort",ex:"She **breezed through** the test."},
+  {v:"chew over",fr:"réfléchir à / méditer",ex:"Let me **chew over** your offer."},
+  {v:"clear out",fr:"vider / déguerpir",ex:"We **cleared out** the garage."},
+  {v:"conjure up",fr:"évoquer / faire apparaître",ex:"The smell **conjured up** memories."},
+  {v:"crop up",fr:"surgir / se présenter",ex:"A few issues **cropped up**."},
+  {v:"die out",fr:"disparaître / s'éteindre",ex:"Many species are **dying out**."},
+  {v:"draw up",fr:"s'arrêter (véhicule) / rédiger",ex:"A taxi **drew up** outside."},
+  {v:"drift apart",fr:"s'éloigner (relation)",ex:"Old friends sometimes **drift apart**."},
+  {v:"drown out",fr:"couvrir (un son)",ex:"The music **drowned out** his voice."},
+  {v:"factor in",fr:"prendre en compte",ex:"Don't forget to **factor in** taxes."},
+  {v:"flesh out",fr:"étoffer / développer",ex:"We need to **flesh out** the idea."},
+  {v:"gloss over",fr:"passer sous silence",ex:"He **glossed over** the problems."},
+  {v:"hammer out",fr:"négocier / mettre au point",ex:"They **hammered out** a deal."},
+  {v:"hark back to",fr:"évoquer / rappeler",ex:"The style **harks back to** the 80s."},
+  {v:"hinge on",fr:"dépendre de",ex:"Everything **hinges on** the outcome."},
+  {v:"home in on",fr:"se concentrer sur / cibler",ex:"They **homed in on** the key issue."},
+  {v:"knuckle down",fr:"s'y mettre sérieusement",ex:"It's time to **knuckle down** and study."},
+  {v:"loom over",fr:"planer / menacer",ex:"Uncertainty **loomed over** the talks."},
+  {v:"muddle through",fr:"se débrouiller tant bien que mal",ex:"Somehow we **muddled through**."},
+  {v:"pencil in",fr:"noter provisoirement",ex:"Let's **pencil in** Tuesday."},
+  {v:"pore over",fr:"étudier attentivement",ex:"She **pored over** the documents."},
+  {v:"reel off",fr:"énumérer / réciter",ex:"He **reeled off** the statistics."},
+  {v:"rule out",fr:"exclure",ex:"Doctors **ruled out** anything serious."},
+  {v:"shore up",fr:"étayer / consolider",ex:"They acted to **shore up** support."},
+  {v:"sift through",fr:"passer au crible",ex:"We **sifted through** the data."},
+  {v:"spruce up",fr:"rafraîchir / embellir",ex:"They **spruced up** the office."},
+  {v:"thrash out",fr:"débattre / régler",ex:"Let's **thrash out** our differences."},
+  {v:"toy with",fr:"caresser (une idée)",ex:"I'm **toying with** the idea of moving."},
+  {v:"weather out",fr:"surmonter / tenir bon",ex:"We'll **weather** this **out** together."},
+  {v:"while away",fr:"passer (le temps) agréablement",ex:"We **whiled away** the afternoon."},
+  {v:"yearn for",fr:"aspirer à / languir de",ex:"She **yearned for** adventure."}
+];
+
+/* dedupe just in case */
+(()=>{const seen=new Set();for(let i=DATA.length-1;i>=0;i--){if(seen.has(DATA[i].v))DATA.splice(i,1);else seen.add(DATA[i].v);}})();
+
+/* ============================================================
+   STATE + STORAGE
+   ============================================================ */
+const SESSION_SIZE = 22;          // cartes par session (~10 min)
+const INTERVALS = [0,1,3,7,16];   // jours par boîte (Leitner), index = box-1
+const KEY_PROG="pv_progress_v1", KEY_STATS="pv_stats_v1", KEY_DIR="pv_dir_v1";
+
+let progress = {};   // {verb: {box:1..5, last: 'YYYY-MM-DD'}}
+let stats = {streak:0, lastStudy:null, totalReviews:0, mastered:0};
+let dir = "en2fr";   // en2fr | fr2en | mix
+let curDir = "en2fr";// sens résolu pour la carte courante (utile en mode mixte)
+let storageOK = true;
+let queue=[], idx=0, flipped=false, sessionDone=0;
+
+const today = ()=> new Date().toISOString().slice(0,10);
+const daysBetween=(a,b)=> Math.round((new Date(b)-new Date(a))/86400000);
+
+/* couche de sauvegarde à plusieurs niveaux :
+   1) window.storage (dans l'app Claude)  2) localStorage (en appli téléchargée)  3) mémoire vive */
+const MEM={};
+const store={
+  async get(k){
+    try{ if(typeof window!=="undefined"&&window.storage){const r=await window.storage.get(k);return (r&&r.value!=null)?r.value:null;} }catch(e){}
+    try{ const v=localStorage.getItem(k); if(v!=null) return v; }catch(e){}
+    return (MEM[k]!=null)?MEM[k]:null;
+  },
+  async set(k,v){
+    try{ if(typeof window!=="undefined"&&window.storage){await window.storage.set(k,v); return true;} }catch(e){}
+    try{ localStorage.setItem(k,v); return true; }catch(e){}
+    MEM[k]=v; return true;
+  }
+};
+function storageWorks(){
+  if(typeof window!=="undefined"&&window.storage) return true;
+  try{ localStorage.setItem("__pv_test","1"); localStorage.removeItem("__pv_test"); return true; }catch(e){ return false; }
+}
+
+async function loadStore(){
+  try{ const p=await store.get(KEY_PROG); if(p) progress=JSON.parse(p); }catch(e){ progress={}; }
+  try{ const s=await store.get(KEY_STATS); if(s) stats={...stats,...JSON.parse(s)}; }catch(e){}
+  try{ const d=await store.get(KEY_DIR); if(d) dir=JSON.parse(d); }catch(e){}
+  storageOK = storageWorks();
+}
+async function saveProg(){ const ok=await store.set(KEY_PROG, JSON.stringify(progress)); if(!ok) storageOK=false; }
+async function saveStats(){ await store.set(KEY_STATS, JSON.stringify(stats)); }
+async function saveDir(){ await store.set(KEY_DIR, JSON.stringify(dir)); }
+
+function isDue(verb){
+  const p=progress[verb];
+  if(!p) return false;               // new card handled separately
+  const interval=INTERVALS[Math.min(p.box,5)-1];
+  return daysBetween(p.last, today()) >= interval;
+}
+function masteredCount(){ return Object.values(progress).filter(p=>p.box>=5).length; }
+function seenCount(){ return Object.keys(progress).length; }
+
+function buildQueue(){
+  const due = DATA.filter(d=>isDue(d.v));
+  const fresh = DATA.filter(d=>!progress[d.v]);
+  // priorité: cartes à revoir, puis nouvelles
+  due.sort((a,b)=> (progress[a.v].box)-(progress[b.v].box));
+  let q = [...due];
+  for(const f of fresh){ if(q.length>=SESSION_SIZE) break; q.push(f); }
+  // si tout est à jour et il reste de la place, rien à forcer
+  q = q.slice(0, SESSION_SIZE);
+  // mélange léger
+  for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]];}
+  return q;
+}
+
+/* ============================================================
+   STREAK
+   ============================================================ */
+function touchStreak(){
+  const t=today();
+  if(stats.lastStudy===t) return;
+  if(stats.lastStudy){
+    const gap=daysBetween(stats.lastStudy,t);
+    stats.streak = gap===1 ? stats.streak+1 : 1;
+  }else stats.streak=1;
+  stats.lastStudy=t;
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const $=id=>document.getElementById(id);
+
+function renderCard(){
+  const item=queue[idx];
+  flipped=false;
+  $("card").classList.remove("flipped");
+  $("controls").classList.add("hidden");
+  $("tapPrompt").style.display="block";
+
+  // sens résolu pour cette carte
+  curDir = dir==="mix" ? (Math.random()<0.5?"en2fr":"fr2en") : dir;
+
+  const front=$("verbFront");
+  const exHTML=item.ex.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+
+  if(curDir==="fr2en"){
+    // PRODUCTION : on voit le français, on doit retrouver l'anglais
+    front.textContent=item.fr;
+    front.classList.add("fr");
+    $("verbBack").textContent=item.fr;
+    $("backLabel").textContent="Réponse";
+    $("meaning").textContent=item.v;
+    $("meaning").classList.remove("fr-answer");
+  }else{
+    // RECONNAISSANCE : on voit l'anglais, on doit retrouver le sens
+    front.textContent=item.v;
+    front.classList.remove("fr");
+    $("verbBack").textContent=item.v;
+    $("backLabel").textContent="Signification";
+    $("meaning").textContent=item.fr;
+  }
+  $("example").innerHTML=exHTML;
+
+  const p=progress[item.v];
+  const box=p?p.box:1;
+  $("tag").textContent = p ? "Révision" : "Nouveau";
+  const pips=$("pips").children;
+  for(let i=0;i<5;i++) pips[i].className = i<box ? "on" : "";
+  $("sessCount").textContent = `${sessionDone} / ${queue.length}`;
+  $("barFill").style.width = `${(sessionDone/queue.length)*100}%`;
+  $("streakNum").textContent=stats.streak;
+  $("globalProg").textContent = `${seenCount()} vus · ${masteredCount()} maîtrisés · ${DATA.length} au total`;
+}
+
+function setDir(d){
+  dir=d; saveDir();
+  document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("active",b.dataset.dir===d));
+  // re-render la carte courante dans le nouveau sens si une session est en cours
+  if($("study").style.display!=="none" && queue.length && sessionDone<queue.length) renderCard();
+}
+
+function flip(){
+  if(sessionDone>=queue.length) return;
+  flipped=!flipped;
+  $("card").classList.toggle("flipped",flipped);
+  $("controls").classList.toggle("hidden",!flipped);
+  $("tapPrompt").style.display=flipped?"none":"block";
+}
+
+async function grade(knew){
+  const item=queue[idx];
+  const p=progress[item.v]||{box:1,last:today()};
+  if(knew) p.box=Math.min(p.box+1,5);
+  else { p.box=1; queue.push(item); }   // à revoir → réinjecté en fin de session
+  p.last=today();
+  progress[item.v]=p;
+  stats.totalReviews++;
+  sessionDone++;
+  await saveProg();
+  toast(knew?"Bien joué 👏":"On le reverra 🔁");
+  idx++;
+  if(idx>=queue.length || sessionDone>=queue.length) finish();
+  else renderCard();
+}
+
+function finish(){
+  touchStreak(); saveStats();
+  $("study").style.display="none";
+  $("barFill").style.width="100%";
+  $("sessCount").textContent=`${queue.length} / ${queue.length}`;
+  const m=masteredCount(), seen=seenCount();
+  const dueTomorrow = DATA.filter(d=>progress[d.v]&&!isDue(d.v)&&progress[d.v].box<5).length;
+  const d=$("done"); d.style.display="flex";
+  d.innerHTML=`
+    <div class="big">🎉</div>
+    <h2>Session terminée&nbsp;!</h2>
+    <p>Tu as travaillé <b>${queue.length}</b> cartes aujourd'hui. Reviens demain pour entretenir ta série.</p>
+    <div class="statgrid">
+      <div class="stat"><b>${stats.streak}</b><small>jours de suite</small></div>
+      <div class="stat"><b>${seen}</b><small>verbes vus</small></div>
+      <div class="stat"><b>${m}</b><small>maîtrisés</small></div>
+    </div>
+    <button class="cta" onclick="restart()">Encore une session</button>
+    <button class="ghost" onclick="location.reload()">Revenir à l'accueil</button>
+    ${storageOK?"":"<p style='color:var(--terra-deep);font-size:12px;margin-top:14px'>⚠️ La progression n'a pas pu être sauvegardée dans ce contexte.</p>"}
+  `;
+}
+
+function restart(){
+  $("done").style.display="none";
+  $("study").style.display="block";
+  startSession();
+}
+
+function startSession(){
+  queue=buildQueue(); idx=0; sessionDone=0;
+  if(queue.length===0){
+    // tout est à jour pour aujourd'hui
+    $("study").style.display="none";
+    const d=$("done"); d.style.display="flex";
+    d.innerHTML=`
+      <div class="big">☕</div>
+      <h2>Tout est à jour&nbsp;!</h2>
+      <p>Tu as déjà révisé toutes les cartes prévues pour aujourd'hui. Reviens demain — l'espacement fait le travail à ta place.</p>
+      <div class="statgrid">
+        <div class="stat"><b>${stats.streak}</b><small>jours de suite</small></div>
+        <div class="stat"><b>${seenCount()}</b><small>verbes vus</small></div>
+        <div class="stat"><b>${masteredCount()}</b><small>maîtrisés</small></div>
+      </div>
+      <button class="cta" onclick="forceSession()">Réviser quand même</button>
+    `;
+    return;
+  }
+  renderCard();
+}
+
+function forceSession(){
+  // session libre : tire des cartes non maîtrisées au hasard
+  $("done").style.display="none"; $("study").style.display="block";
+  let pool=DATA.filter(d=>!progress[d.v]||progress[d.v].box<5);
+  if(pool.length===0) pool=[...DATA];
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  queue=pool.slice(0,SESSION_SIZE); idx=0; sessionDone=0; renderCard();
+}
+
+let toastT;
+function toast(msg){
+  const t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),1100);
+}
+
+async function confirmReset(){
+  if(!confirm("Réinitialiser toute ta progression et ta série ?")) return;
+  progress={}; stats={streak:0,lastStudy:null,totalReviews:0,mastered:0};
+  await store.set(KEY_PROG, JSON.stringify(progress));
+  await store.set(KEY_STATS, JSON.stringify(stats));
+  location.reload();
+}
+
+/* keyboard for desktop */
+document.addEventListener("keydown",e=>{
+  if($("study").style.display==="none") return;
+  if(e.code==="Space"){e.preventDefault();flip();}
+  else if(flipped&&(e.key==="1"||e.key==="ArrowLeft"))grade(false);
+  else if(flipped&&(e.key==="2"||e.key==="ArrowRight"))grade(true);
+});
+
+/* swipe on the card (after flip) */
+let sx=0,sy=0;
+const stage=document.querySelector(".stage");
+stage.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+stage.addEventListener("touchend",e=>{
+  if(!flipped)return;
+  const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){ dx>0?grade(true):grade(false); }
+},{passive:true});
+
+(async function init(){
+  await loadStore();
+  document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("active",b.dataset.dir===dir));
+  startSession();
+})();
+</script>
